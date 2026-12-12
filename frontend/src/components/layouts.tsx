@@ -61,6 +61,12 @@ export function DemoBar() {
   const demo = useDemo();
   const navigate = useNavigate();
   const { refresh } = useSession();
+  if (demo?.kind === 'sharedDemo')
+    return (
+      <div className="demo-bar">
+        <strong>Shared demo:</strong> everyone sees and can change this sample data. Do not enter real personal details.
+      </div>
+    );
   if (!demo || demo.kind !== 'browser' || !demo.reset) return null;
   const reset = demo.reset.bind(demo);
   return (

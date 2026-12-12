@@ -1,6 +1,7 @@
 import nodemailer, { type Transporter } from 'nodemailer';
 import type { Config } from './config.js';
 import { Outbox } from './db/models.js';
+import { DEMO_DOMAIN } from './seed.js';
 
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -45,7 +46,7 @@ export class Mailer {
     } else if (this.config.env !== 'test') {
       console.log(`[mail] to=${to} subject="${subject}"${code ? ` code=${code}` : ''}`);
     }
-    if (this.config.env !== 'production' && this.config.mailDriver === 'console')
-      await Outbox.create({ to, subject, code });
+    const readable = this.config.env !== 'production' || (this.config.demoSite && to.endsWith(`@${DEMO_DOMAIN}`));
+    if (readable && this.config.mailDriver === 'console') await Outbox.create({ to, subject, code });
   }
 }

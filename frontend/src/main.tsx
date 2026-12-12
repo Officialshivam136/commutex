@@ -42,7 +42,8 @@ if (import.meta.env.VITE_API_MODE === 'demo') {
   const http = new HttpApi('/api');
   api = http;
   admin = new AdminApi(http);
-  demo = import.meta.env.DEV ? devServerControls('/api') : null;
+  if (import.meta.env.VITE_DEMO_SITE === 'on') demo = { ...devServerControls('/api'), kind: 'sharedDemo' };
+  else demo = import.meta.env.DEV ? devServerControls('/api') : null;
 }
 
 createRoot(document.getElementById('root')!).render(

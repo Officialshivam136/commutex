@@ -26,6 +26,21 @@ describe('configuration', () => {
     expect(() => loadConfig({ ...good, MAIL_DRIVER: 'smtp' })).toThrow(/SMTP_URL[\s\S]*APP_URL/);
   });
 
+  it('lets a public demo start with only a database, and keeps real email out of it', () => {
+    const demo = {
+      NODE_ENV: 'production',
+      DEMO_SITE: 'on',
+      MONGODB_URI: 'mongodb://db/demo',
+      APP_URL: 'https://demo.example',
+    };
+    const c = loadConfig(demo);
+    expect(c).toMatchObject({ demoSite: true, mailDriver: 'console', rateLimit: true, cookieSecure: true });
+    expect(c.tokenSecret).toHaveLength(64);
+    expect(loadConfig({ ...demo, MONGODB_URI: 'mongodb://db/other' }).tokenSecret).not.toBe(c.tokenSecret);
+    expect(() => loadConfig({ ...demo, MAIL_DRIVER: 'smtp', SMTP_URL: 'smtp://x' })).toThrow(/DEMO_SITE/);
+    expect(() => loadConfig({ ...demo, MONGODB_URI: '' })).toThrow(/MONGODB_URI/);
+  });
+
   it('starts in production once database, secret, SMTP and address are set', () => {
     const c = loadConfig({
       ...good,

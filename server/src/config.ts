@@ -1,3 +1,4 @@
+import { createHmac } from 'node:crypto';
 import path from 'node:path';
 
 /** Configuration from environment variables, validated once at start-up. See .env.example. */
@@ -28,13 +29,26 @@ export interface Config {
   mapTileOrigins: string[];
   /** Folder with the built website, served by this server in production (optional). */
   webDist: string | null;
+  /**
+   * A public showcase on sample data (DEMO_SITE=on): no email is sent, sign-up codes for the made-up demo domain are
+   * shown on screen, and the sample accounts are restored regularly. Never set it where real people sign up.
+   */
+  demoSite: boolean;
 }
 
 const DEV_SECRET = 'dev-only-secret-change-me-in-production-0123456789';
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const mode = env.NODE_ENV === 'production' ? 'production' : env.NODE_ENV === 'test' ? 'test' : 'development';
-  const tokenSecret = env.TOKEN_SECRET || (mode === 'production' ? '' : DEV_SECRET);
+  const demoSite = env.DEMO_SITE === 'on';
+  // A demo needs nothing but a database: its secret comes from the connection string, which holds a password.
+  const tokenSecret =
+    env.TOKEN_SECRET ||
+    (demoSite && env.MONGODB_URI
+      ? createHmac('sha256', env.MONGODB_URI).update('commutex-demo-token').digest('hex')
+      : mode === 'production'
+        ? ''
+        : DEV_SECRET);
   const mailDriver = (env.MAIL_DRIVER || 'console') as Config['mailDriver'];
 
   const problems: string[] = [];
@@ -42,7 +56,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     if (!env.MONGODB_URI) problems.push('MONGODB_URI is required in production.');
     if (tokenSecret.length < 32 || tokenSecret === DEV_SECRET)
       problems.push('TOKEN_SECRET must be a random string of at least 32 characters.');
-    if (mailDriver === 'console')
+    if (mailDriver === 'console' && !demoSite)
       problems.push(
         'MAIL_DRIVER=console prints sign-up codes to the log; configure a real email provider for production.',
       );
@@ -50,6 +64,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   }
   if (mailDriver !== 'console' && mailDriver !== 'smtp')
     problems.push(`MAIL_DRIVER "${mailDriver}" is not supported (use console or smtp).`);
+  if (demoSite && mailDriver !== 'console') problems.push('DEMO_SITE=on never sends email: leave MAIL_DRIVER unset.');
   if (mailDriver === 'smtp' && !env.SMTP_URL) problems.push('MAIL_DRIVER=smtp needs SMTP_URL.');
   const mapTileOrigins = (env.MAP_TILE_ORIGINS || 'https://tile.openstreetmap.org')
     .split(',')
@@ -80,5 +95,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     mapTileOrigins,
     // Resolved now: Express can only send files by absolute path.
     webDist: env.WEB_DIST ? path.resolve(env.WEB_DIST) : null,
+    demoSite,
   };
 }

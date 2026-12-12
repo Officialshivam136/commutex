@@ -107,7 +107,8 @@ export interface CommuteXApi {
  * keeps the codes it would have sent ('devServer'). Absent in production.
  */
 export interface DemoControls {
-  kind: 'browser' | 'devServer';
+  /** 'sharedDemo' is the public showcase: a real server on sample data that every visitor shares. */
+  kind: 'browser' | 'devServer' | 'sharedDemo';
   /** The latest code "emailed" to this address, as the demo inbox shows it. */
   lastCode(email: string): Promise<string | null>;
   /** Forget everything stored in this browser and start again from the sample data (in-browser demo only). */

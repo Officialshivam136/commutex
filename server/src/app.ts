@@ -94,8 +94,8 @@ export function createApp(config: Config) {
   api.use(deviceRoutes());
   api.use(adminRoutes(mailer));
 
-  // Development only: the latest code "emailed" to an address, so sign-up can be tried without real email.
-  if (config.env !== 'production') {
+  // Development and the public demo only: the latest code "emailed" to an address, so sign-up can be tried without real email.
+  if (config.env !== 'production' || config.demoSite) {
     api.get('/dev/outbox', async (req, res) => {
       const { email } = parse(z.object({ email: z.string().transform((s) => s.trim().toLowerCase()) }), req.query);
       const last = await Outbox.findOne({ to: email, code: { $ne: null } })

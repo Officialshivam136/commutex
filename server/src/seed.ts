@@ -152,7 +152,12 @@ const PEOPLE: Sample[] = [
   },
 ];
 
-export async function seedDemo(now = new Date()): Promise<{ company: string; users: number; rides: number }> {
+export async function seedDemo(
+  now = new Date(),
+  { publicDemo = false } = {},
+): Promise<{ company: string; users: number; rides: number }> {
+  // Anyone can use a public demo, so it has no platform-wide account.
+  const people = publicDemo ? PEOPLE.filter((p) => p.role !== 'PLATFORM_ADMIN') : PEOPLE;
   let company = await Company.findOne({ domains: DEMO_DOMAIN }).lean<CompanyDoc>();
   if (!company) {
     await Company.create({
@@ -170,13 +175,24 @@ export async function seedDemo(now = new Date()): Promise<{ company: string; use
     { _id: company!._id, verificationPolicy: { $exists: false } },
     { $set: { verificationPolicy: 'DOMAIN_EMAIL', status: 'ACTIVE' } },
   );
+  if (publicDemo)
+    await Company.updateOne(
+      { _id: company!._id },
+      {
+        $set: {
+          status: 'ACTIVE',
+          verificationPolicy: 'DOMAIN_EMAIL',
+          policy: { allowTwoWheelers: true, requireVehicleVerification: false },
+        },
+      },
+    );
   const c = company!;
   const zoneId = (name: string) => c.zones.find((z) => z.name === name)!._id;
   const office = c.offices[0];
   const passwordHash = await hashPassword(DEMO_PASSWORD);
 
   const ids = new Map<string, Types.ObjectId>();
-  for (const p of PEOPLE) {
+  for (const p of people) {
     const email = `${p.key}@${DEMO_DOMAIN}`;
     const user =
       (await User.findOne({ email })) ??
@@ -191,6 +207,24 @@ export async function seedDemo(now = new Date()): Promise<{ company: string; use
         profile: { fullName: p.name, designation: p.designation, commuteMode: p.mode },
       }));
     ids.set(p.key, user._id);
+    // Visitors can suspend, delete or change the sample accounts; put them back so the next one can sign in.
+    if (publicDemo)
+      await User.updateOne(
+        { _id: user._id },
+        {
+          $set: {
+            passwordHash,
+            status: 'ACTIVE',
+            emailVerified: true,
+            companyApproved: true,
+            role: p.role ?? 'EMPLOYEE',
+            suspensionReason: null,
+            deletionScheduledFor: null,
+            failedLogins: 0,
+            lockedUntil: null,
+          },
+        },
+      );
     if (p.vehicle && !(await Vehicle.exists({ ownerId: user._id, registrationNumber: p.vehicle.plate }))) {
       await Vehicle.create({
         companyId: c._id,
@@ -256,7 +290,7 @@ export async function seedDemo(now = new Date()): Promise<{ company: string; use
   }
   const upcoming = await Ride.countDocuments({ companyId: c._id, status: 'OPEN', departureAt: { $gt: now } });
   void rides;
-  return { company: c.name, users: PEOPLE.length, rides: upcoming };
+  return { company: c.name, users: people.length, rides: upcoming };
 }
 
 // `npm run seed`: connect, seed, disconnect.

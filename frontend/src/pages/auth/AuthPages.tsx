@@ -33,6 +33,8 @@ const SAMPLE_ACCOUNTS = [
   { email: `priya@${DEMO_DOMAIN}`, name: 'Priya Sharma', note: 'Drives and rides. Has a seat request waiting.' },
   { email: `meera@${DEMO_DOMAIN}`, name: 'Meera Pillai', note: 'Rides only.' },
 ];
+/** Only the server has admin tools, so this one is offered on the shared demo alone. */
+const ADMIN_ACCOUNT = { email: `admin@${DEMO_DOMAIN}`, name: 'Asha Menon', note: 'Company admin.' };
 
 export function Login() {
   const api = useApi();
@@ -137,7 +139,7 @@ export function Login() {
         <div className="card stack-sm" ref={sampleRef}>
           <strong>Try a sample account</strong>
           <p className="muted small">Explore with a coworker from the demo company, Acme Technologies.</p>
-          {SAMPLE_ACCOUNTS.map((s) => (
+          {(demo.kind === 'sharedDemo' ? [...SAMPLE_ACCOUNTS, ADMIN_ACCOUNT] : SAMPLE_ACCOUNTS).map((s) => (
             <button
               key={s.email}
               type="button"
