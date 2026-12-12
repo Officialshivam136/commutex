@@ -2,6 +2,7 @@ name: Mobile app
 
 # Checks the Flutter app on every change, and builds the signed Android bundle (.aab) for Google Play when a tag like
 # app-v1.0.0 is pushed or when run by hand. See docs/PLAY_STORE.md for the one-time setup of the secrets used here.
+# Ordinary pushes run only the check job.
 
 on:
   push:

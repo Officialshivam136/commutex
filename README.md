@@ -8,6 +8,12 @@
 
 *Your daily commute, shared with trusted coworkers.*
 
+### [Try the live demo →](https://commutex-lemon.vercel.app)
+
+On the sign-in page, pick a sample coworker to explore with one click. The demo runs entirely in your browser with
+fictional data: nothing is sent to a server, so company admin, weekly rides, notifications and safety features that
+need the API are not available there.
+
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22%2B-5FA04E?logo=nodedotjs&logoColor=white)
