@@ -35,6 +35,7 @@ sees and can change the same sample data, so do not enter real personal details.
 ## Contents
 
 - [Overview](#overview)
+- [Live demo](#live-demo)
 - [Screenshots](#screenshots)
 - [Features](#features)
 - [Tech stack](#tech-stack)
@@ -52,6 +53,18 @@ sees and can change the same sample data, so do not enter real personal details.
 CommuteX lets a company's employees offer and join rides with each other. Membership is tied to the work email domain,
 each company sets its own policies, and no money passes through the platform. It ships as a website, an Android and iOS
 app, and one API that serves both.
+
+## Live demo
+
+Taken from [the running demo](https://commutex-lemon.vercel.app); the phone views are a desktop browser at phone size.
+
+| One-click sample accounts | Install page |
+|:---:|:---:|
+| <a href="https://commutex-lemon.vercel.app/login?demo=1"><img src="docs/screenshots/web-demo-sign-in.png" alt="Sign-in page with sample accounts for a driver, a rider and the company admin"></a> | <a href="https://commutex-lemon.vercel.app/install"><img src="docs/screenshots/web-install.png" alt="Install page with the Install app button and a shareable link"></a> |
+
+| Home on a phone | Install on a phone | Signed in |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/phone-landing.png" alt="Live site home page at phone size with the Install app button" width="250"> | <img src="docs/screenshots/phone-install.png" alt="Install page at phone size" width="250"> | <img src="docs/screenshots/phone-home.png" alt="Member home at phone size with bottom navigation" width="250"> |
 
 ## Screenshots
 
