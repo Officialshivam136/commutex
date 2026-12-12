@@ -1,0 +1,23 @@
+name: Smoke test a deployed site
+
+# Run by hand after a deploy (Actions > Smoke test a deployed site > Run workflow), or call it from your deploy pipeline.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Address to test, e.g. https://commute.yourcompany.com (or your staging address)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/smoke-test.mjs "${{ inputs.url }}"
