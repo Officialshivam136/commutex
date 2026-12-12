@@ -15,6 +15,13 @@
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose%209-47A248?logo=mongodb&logoColor=white)
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white)
 
+[![CI](https://github.com/Officialshivam136/commutex/actions/workflows/ci.yml/badge.svg)](https://github.com/Officialshivam136/commutex/actions/workflows/ci.yml)
+[![Mobile app](https://github.com/Officialshivam136/commutex/actions/workflows/mobile.yml/badge.svg)](https://github.com/Officialshivam136/commutex/actions/workflows/mobile.yml)
+
+<br>
+
+<img src="docs/screenshots/web-landing.png" alt="CommuteX landing page" width="820">
+
 </div>
 
 ---
@@ -22,6 +29,7 @@
 ## Contents
 
 - [Overview](#overview)
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Tech stack](#tech-stack)
 - [Getting started](#getting-started)
@@ -37,6 +45,24 @@
 CommuteX lets a company's employees offer and join rides with each other. Membership is tied to the work email domain,
 each company sets its own policies, and no money passes through the platform. It ships as a website, an Android and iOS
 app, and one API that serves both.
+
+## Screenshots
+
+All people and data shown are fictional development samples.
+
+### Website
+
+| Home | Find a ride |
+|:---:|:---:|
+| <img src="docs/screenshots/web-home.png" alt="Member home with upcoming rides"> | <img src="docs/screenshots/web-find-rides.png" alt="Ride search with a map of pickup areas"> |
+| **Ride details** | **Company admin** |
+| <img src="docs/screenshots/web-ride-details.png" alt="Ride route, seat request and safety actions"> | <img src="docs/screenshots/web-admin.png" alt="Company admin overview"> |
+
+### Mobile app (Android)
+
+| Sign in | Home | Rides |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/mobile-sign-in.png" alt="Mobile sign-in screen" width="260"> | <img src="docs/screenshots/mobile-home.png" alt="Mobile home screen" width="260"> | <img src="docs/screenshots/mobile-rides.png" alt="Mobile list of open rides" width="260"> |
 
 ## Features
 
