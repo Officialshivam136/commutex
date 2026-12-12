@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { ApiProvider } from './api/ApiContext';
 import { DemoApi, type KeyValueStore } from './api/demo/demoApi';
@@ -186,5 +186,27 @@ describe('riding and driving', () => {
     });
     expect(await screen.findByText(/koramangala to acme tech park/i)).toBeInTheDocument();
     await waitFor(() => expect(screen.getByText(/mon–fri/i)).toBeInTheDocument());
+  });
+});
+
+describe('installing the app', () => {
+  it('gives the steps and a link, then offers one-tap install when the browser allows it', async () => {
+    const user = userEvent.setup();
+    renderAt('/install');
+    expect(screen.getByRole('heading', { level: 1, name: /install commutex/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /\/install$/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /install app/i })).not.toBeInTheDocument();
+
+    const prompt = vi.fn(async () => {});
+    act(() => {
+      window.dispatchEvent(
+        Object.assign(new Event('beforeinstallprompt'), {
+          prompt,
+          userChoice: Promise.resolve({ outcome: 'accepted' }),
+        }),
+      );
+    });
+    await user.click(screen.getByRole('button', { name: /install app/i }));
+    expect(prompt).toHaveBeenCalledOnce();
   });
 });

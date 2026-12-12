@@ -8,11 +8,11 @@
 
 *Your daily commute, shared with trusted coworkers.*
 
-### [Try the live demo →](https://commutex-lemon.vercel.app)
+### [Try the live demo →](https://commutex-lemon.vercel.app) &nbsp;·&nbsp; [📲 Install the app](https://commutex-lemon.vercel.app/install)
 
-On the sign-in page, pick a sample coworker to explore with one click. The demo runs entirely in your browser with
-fictional data: nothing is sent to a server, so company admin, weekly rides, notifications and safety features that
-need the API are not available there.
+The demo runs the website and the API together. On the sign-in page, pick a sample coworker or the company admin to get in
+with one click, or sign up with any made-up `@acme.test` address (the code appears on screen). It is shared: every visitor
+sees and can change the same sample data, so do not enter real personal details.
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
@@ -39,6 +39,7 @@ need the API are not available there.
 - [Features](#features)
 - [Tech stack](#tech-stack)
 - [Getting started](#getting-started)
+- [Install as an app](#install-as-an-app-pwa)
 - [Mobile app](#mobile-app)
 - [Quality checks](#quality-checks)
 - [Deployment](#deployment)
@@ -131,6 +132,12 @@ These accounts exist only in development sample data.
 
 To run the website without any server, on in-browser sample data, set `VITE_API_MODE=demo`. Admin tools, weekly rides,
 notifications and safety features need the server. More detail: [server](server/README.md), [website](frontend/README.md).
+
+## Install as an app (PWA)
+
+Open [commutex-lemon.vercel.app/install](https://commutex-lemon.vercel.app/install). On Android and on desktop Chrome or
+Edge, press **Install app** (or use the browser menu). On iPhone, open it in Safari and choose **Share → Add to Home
+Screen**. The installed app opens full screen; it needs a connection, and shows an offline page without one.
 
 ## Mobile app
 

@@ -103,6 +103,7 @@ export function DemoBar() {
 
 const siteLinks = [
   { to: '/how-it-works', label: 'How it works' },
+  { to: '/install', label: 'Install app' },
   { to: '/safety', label: 'Safety' },
   { to: '/for-companies', label: 'For companies' },
   { to: '/privacy', label: 'Privacy' },

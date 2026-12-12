@@ -5,6 +5,7 @@
 //   assets/icon/icon.png              1024x1024  full-bleed tile + mark (iOS and legacy Android launcher icon)
 //   assets/icon/icon_foreground.png   1024x1024  mark only on transparent, sized for Android adaptive icons
 //   store/play-icon-512.png            512x512   Google Play listing icon
+//   frontend/public/icons/*.png                  installable web app icons
 //   store/feature-graphic-1024x500.png           Google Play feature graphic (a plain placeholder: replace with designed art)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -123,3 +124,10 @@ write('assets/icon/icon.png', 1024, 1024, { tile: true, scale: 1 });
 write('assets/icon/icon_foreground.png', 1024, 1024, { tile: false, scale: 1 });
 write('store/play-icon-512.png', 512, 512, { tile: true, scale: 1 });
 write('store/feature-graphic-1024x500.png', 1024, 500, { tile: false, scale: 0.55, bg: ACCENT });
+// Installable web app. The tile is full-bleed and the mark sits inside the maskable safe zone, so one drawing serves all.
+for (const [name, size] of [
+  ['icon-192', 192],
+  ['icon-512', 512],
+  ['apple-touch-icon', 180],
+])
+  write(`frontend/public/icons/${name}.png`, size, size, { tile: true, scale: 1 });

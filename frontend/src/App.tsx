@@ -25,12 +25,14 @@ import { Commute, CommuteEditor } from './pages/app/CommutePages';
 import { Account, Dashboard, MyRides, ProfileSetup } from './pages/app/HomePages';
 import { FindRides, OfferRide, RideDetail } from './pages/app/RidePages';
 import { VehicleForm, Vehicles } from './pages/app/VehiclePages';
+import InstallPage from './pages/public/InstallPage';
 import Landing from './pages/public/Landing';
 import { DeleteAccount, ForCompanies, HowItWorks, NotFound, Privacy, Safety, Terms } from './pages/public/InfoPages';
 
 const titles: [RegExp, string][] = [
   [/^\/$/, 'CommuteX: your daily commute, shared with trusted coworkers'],
   [/^\/how-it-works/, 'How it works'],
+  [/^\/install/, 'Install the app'],
   [/^\/safety/, 'Safety'],
   [/^\/for-companies/, 'For companies'],
   [/^\/privacy/, 'Privacy'],
@@ -74,6 +76,7 @@ export default function App() {
       <Routes>
         <Route element={<SiteLayout />}>
           <Route index element={<Landing />} />
+          <Route path="install" element={<InstallPage />} />
           <Route path="how-it-works" element={<HowItWorks />} />
           <Route path="safety" element={<Safety />} />
           <Route path="for-companies" element={<ForCompanies />} />

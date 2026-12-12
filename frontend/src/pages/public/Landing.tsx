@@ -135,6 +135,9 @@ export default function Landing() {
               <ButtonLink to="/how-it-works" size="lg" variant="secondary">
                 How it works
               </ButtonLink>
+              <ButtonLink to="/install" size="lg" variant="secondary" icon="phone">
+                Install app
+              </ButtonLink>
             </div>
             <p className="muted small">
               Free for employees. Want to try it first? <Link to="/login?demo=1">Sign in as a sample coworker</Link>.
