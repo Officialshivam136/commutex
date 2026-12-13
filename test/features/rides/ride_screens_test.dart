@@ -470,6 +470,31 @@ void main() {
       await tapKey(tester, 'offer-zone-zone-1');
       await tapKey(tester, 'offer-submit');
       expect(rides.lastDraft?.direction, CommuteDirection.evening);
+      // 5:30 PM India time is 12:00 UTC, not the morning default carried over.
+      expect(rides.lastDraft?.departureAt.toUtc().hour, 12);
+      expect(rides.lastDraft?.departureAt.toUtc().minute, 0);
+    });
+
+    testWidgets('each direction keeps its own departure time', (tester) async {
+      final asked = <int>[];
+      final c = await pumpApp(tester,
+          auth: auth,
+          users: users,
+          vehicles: vehicles,
+          rides: FakeRideRepository(),
+          size: _tall, timeChooser: (context, initial) async {
+        asked.add(initial);
+        return 9 * 60;
+      });
+      await openRoute(tester, c, Routes.rideOffer);
+      expect(find.text('8:30 AM'), findsOneWidget);
+
+      await tapKey(tester, 'offer-time'); // pick 9:00 for the morning
+      await tapText(tester, 'Evening');
+      expect(find.text('5:30 PM'), findsOneWidget);
+      await tapText(tester, 'Morning');
+      expect(find.text('9:00 AM'), findsOneWidget);
+      expect(asked, [8 * 60 + 30]);
     });
 
     testWidgets('seats cannot go above the vehicle’s capacity', (tester) async {

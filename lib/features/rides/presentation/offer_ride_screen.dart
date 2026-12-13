@@ -76,7 +76,14 @@ class _FormState extends ConsumerState<_Form> {
   late String _officeId = widget.company.offices.first.id;
   late String? _vehicleId = _eligible.isEmpty ? null : _eligible.first.id;
   int _dayOffset = 1;
-  late int _time = 8 * 60 + 30;
+
+  /// Departure time for each direction, so switching never leaves an evening ride at a morning hour, and a time
+  /// already picked for one direction is still there when switching back. Same defaults as the commute editor.
+  final _times = {
+    CommuteDirection.morning: 8 * 60 + 30,
+    CommuteDirection.evening: 17 * 60 + 30,
+  };
+  int get _time => _times[_direction]!;
   int _seats = 1;
   final _zones = <String>{};
   final _notes = TextEditingController();
@@ -111,7 +118,7 @@ class _FormState extends ConsumerState<_Form> {
 
   Future<void> _pickTime() async {
     final picked = await ref.read(timeChooserProvider)(context, _time);
-    if (picked != null) setState(() => _time = picked);
+    if (picked != null) setState(() => _times[_direction] = picked);
   }
 
   String? get _zonesError =>
